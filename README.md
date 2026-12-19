@@ -111,36 +111,9 @@ python scripts/run_task4.py
 python src/evaluation/benchmark_summary.py
 ```
 
-## Technical Details
-
-- **Data:** Production: `data/raw/MachineLearningRating_v3.txt` (DVC, ~529 MB). Sample: `MachineLearningRating_sample.txt` (12k rows, same schema) for local/CI. Tests use `tests/fixtures/sample_insurance_data.csv` or in-memory DataFrames.
-- **Models:** Task 4: Linear Regression, Decision Tree, Random Forest, Gradient Boosting, XGBoost (regression and classification). Best model by test R² (regression) or F1 (classification). Hyperparameters in `config/config.yaml` (e.g. `random_state: 42`, `test_size: 0.3`).
-- **Evaluation:** RMSE, R², accuracy, precision, recall, F1, loss ratio. Decision logic and benchmark summary in `src/decision/` and `src/evaluation/`.
-
-More: [docs/task3/README.md](docs/task3/README.md) · [docs/task4/README.md](docs/task4/README.md) · [docs/task2/README.md](docs/task2/README.md)
-
-## Future Improvements
-
-With more time, next steps would be:
-
-- REST API scoring endpoint for real-time quotes
-- Drift detection on inputs and targets
-- Scheduled retraining (e.g. quarterly)
-- Docker containerization for deployment
-
-The current design (modular pipeline, config-driven, lock file, traceability) supports these extensions without a rewrite.
-
-## Lessons Learned
-
-- One artifact that explains the decision (the decision JSON) reduced "why this model?" questions and aligned DS with business.
-- DVC + fixed seed + config made re-runs and audits straightforward; the lock file and reproducibility test lock the environment and seed.
-- Unifying Task 3 and Task 4 around shared data and evaluation reduced duplication and ensured metric consistency.
-- Sample dataset (same schema as production) enabled CI and development without requiring the full 529 MB file.
-
 ## Author
 
-**Senait Gebreab** — Data Science & ML Test Engineer  
-Repository: [https://github.com/GebSenait/Predictive-Insurance-Risk-Analysis](https://github.com/GebSenait/Predictive-Insurance-Risk-Analysis)
+**Senait Gebreab** — Data Science & ML Test Engineer
 
 ## License & Contributing
 
